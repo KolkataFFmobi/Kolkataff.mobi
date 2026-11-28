@@ -17558,7 +17558,7 @@
     },
     {
       "date": "2026-11-28",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
         {
           "n": 1,
@@ -17616,6 +17616,28 @@
           "single": "8",
           "declaredAt": "2026-11-28T18:17:54+05:30",
           "sources": [
+            "kolkataresultff.com",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 7,
+          "patti": "477",
+          "single": "8",
+          "declaredAt": "2026-11-29T02:07:32+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataresultff.com",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 8,
+          "patti": "124",
+          "single": "7",
+          "declaredAt": "2026-11-29T02:07:32+05:30",
+          "sources": [
+            "kolkataff.tv",
             "kolkataresultff.com",
             "kolkataff.in"
           ]
