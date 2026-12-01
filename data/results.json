@@ -17692,8 +17692,48 @@
     },
     {
       "date": "2026-11-30",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
+        {
+          "n": 1,
+          "patti": "900",
+          "single": "9",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 2,
+          "patti": "250",
+          "single": "7",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 3,
+          "patti": "246",
+          "single": "2",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 4,
+          "patti": "448",
+          "single": "6",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
         {
           "n": 5,
           "patti": "128",
@@ -17719,6 +17759,33 @@
           "patti": "489",
           "single": "1",
           "declaredAt": "2026-11-30T20:31:17+05:30",
+          "sources": [
+            "kolkataresultff.com",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 8,
+          "patti": "335",
+          "single": "1",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataresultff.com",
+            "kolkataff.in"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "frozen": false,
+      "bazis": [
+        {
+          "n": 1,
+          "patti": "245",
+          "single": "1",
+          "declaredAt": "2026-12-01T11:12:57+05:30",
           "sources": [
             "kolkataresultff.com",
             "kolkataff.in"
