@@ -18229,7 +18229,7 @@
     },
     {
       "date": "2026-12-06",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
         {
           "n": 1,
