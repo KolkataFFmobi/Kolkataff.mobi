@@ -18699,6 +18699,22 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "frozen": false,
+      "bazis": [
+        {
+          "n": 3,
+          "patti": "269",
+          "single": "7",
+          "declaredAt": "2026-12-12T15:22:35+05:30",
+          "sources": [
+            "kolkataresultff.com",
+            "kolkataff.in"
+          ]
+        }
+      ]
     }
   ]
 }
