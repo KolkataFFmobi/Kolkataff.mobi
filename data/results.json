@@ -18785,6 +18785,30 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "frozen": false,
+      "bazis": [
+        {
+          "n": 1,
+          "patti": "450",
+          "single": "9",
+          "declaredAt": "2026-12-13T13:11:24+05:30",
+          "sources": [
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 2,
+          "patti": "359",
+          "single": "7",
+          "declaredAt": "2026-12-13T13:11:24+05:30",
+          "sources": [
+            "kolkataff.in"
+          ]
+        }
+      ]
     }
   ]
 }
