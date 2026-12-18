@@ -19185,7 +19185,7 @@
     },
     {
       "date": "2026-12-18",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
         {
           "n": 1,
