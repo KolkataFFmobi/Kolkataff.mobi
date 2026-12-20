@@ -19351,6 +19351,48 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "frozen": true,
+      "bazis": [
+        {
+          "n": 1,
+          "patti": "469",
+          "single": "9",
+          "declaredAt": "2026-12-21T01:05:15+05:30",
+          "sources": [
+            "kolkataff.tv"
+          ]
+        },
+        {
+          "n": 2,
+          "patti": "568",
+          "single": "9",
+          "declaredAt": "2026-12-21T01:05:15+05:30",
+          "sources": [
+            "kolkataff.tv"
+          ]
+        },
+        {
+          "n": 3,
+          "patti": "366",
+          "single": "5",
+          "declaredAt": "2026-12-21T01:05:15+05:30",
+          "sources": [
+            "kolkataff.tv"
+          ]
+        },
+        {
+          "n": 4,
+          "patti": "139",
+          "single": "3",
+          "declaredAt": "2026-12-21T01:05:15+05:30",
+          "sources": [
+            "kolkataff.tv"
+          ]
+        }
+      ]
     }
   ]
 }
