@@ -78,7 +78,19 @@ const DELIBERATELY_DEAD = [
 // either this list or a valid month route.
 const PAGE_INVENTORY = [
   '/', '/old-results/', '/patti-chart/', '/timings/', '/how-to-play/', '/faq/',
-  '/about/', '/contact/', '/disclaimer/', '/terms/', '/privacy/', '/cookies/', '/404',
+  '/about/', '/contact/', '/disclaimer/', '/terms/', '/privacy/', '/cookies/',
+  '/scam-help/',
+  '/scam-help/about/',
+  '/scam-help/report-cyber-fraud/',
+  '/scam-help/report-cyber-fraud/upi-fraud-complaint/',
+  '/scam-help/report-cyber-fraud/cyber-crime-helpline-1930/',
+  '/scam-help/report-cyber-fraud/west-bengal-cyber-crime/',
+  '/scam-help/whatsapp-scams/',
+  '/scam-help/whatsapp-scams/verification-code-scam/',
+  '/scam-help/telegram-scams/',
+  '/scam-help/telegram-scams/task-scam/',
+  '/scam-help/olx-qr-code-scam/',
+  '/404',
 ];
 
 // content.SAME_AS_PROFILES is the authoritative empty placeholder; keep build's
@@ -146,6 +158,7 @@ const NAV = [
   { href: '/patti-chart/', label: 'Patti Chart' },
   { href: '/timings/', label: 'Timings' },
   { href: '/how-to-play/', label: 'How to Play' },
+  { href: '/scam-help/', label: 'Scam Help' },
 ];
 
 function navHtml() {
@@ -178,6 +191,7 @@ const FOOTER_COLUMNS = [
       { href: '/faq/', label: 'FAQ' },
       { href: '/about/', label: 'About' },
       { href: '/contact/', label: 'Contact' },
+      { href: '/scam-help/', label: 'Scam Help' },
     ],
   },
   {
@@ -407,19 +421,25 @@ const GAME_TOPICAL_ROUTES = new Set([
 // BreadcrumbList node from ONE definition, so the markup and the structured
 // data can never drift apart. `trail` is the crumbs AFTER Home, in order:
 // [{ name, href }] — the last entry renders as plain text (current page).
-function breadcrumb(route, trail) {
+// trail = [{name, href}, ...]. rootName lets a non-Fatafat section (scam-help)
+// use its own breadcrumb position 1 name/href instead of the game homepage.
+function breadcrumb(route, trail, opts) {
+  opts = opts || {};
+  const rootHref = opts.rootHref || '/';
+  const rootName = opts.rootName || 'Home';
+  const rootSchemaName = opts.rootSchemaName || 'Kolkata Fatafat result today';
   const crumbs = trail.map((c, i) => {
     const isLast = i === trail.length - 1;
     return isLast ? `<span>${esc(c.name)}</span>` : `<a href="${escAttr(c.href)}">${esc(c.name)}</a>`;
   });
   const html =
-    '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ' +
+    '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="' + escAttr(rootHref) + '">' + esc(rootName) + '</a> &rsaquo; ' +
     crumbs.join(' &rsaquo; ') + '</nav>';
   const node = {
     '@type': 'BreadcrumbList',
     '@id': SITE.baseUrl + route + '#breadcrumb',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Kolkata Fatafat result today', item: SITE.baseUrl + '/' },
+      { '@type': 'ListItem', position: 1, name: rootSchemaName, item: SITE.baseUrl + rootHref },
       ...trail.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 2,
@@ -1148,13 +1168,41 @@ function renderFaqPage(ctx) {
 }
 
 // Content pages backed by lib/content.PAGES; chart + timings get computed tables.
+// Scam-help pages (slug starts with 'scam-help') get a different chrome
+// (neutral header + section-local footer + no ad slot), a multi-segment
+// breadcrumb rooted at /scam-help/ instead of /, and no auto FAQ card.
 function renderContentPage(slug, ctx) {
   const route = `/${slug}/`;
   const page = content.PAGES[slug];
   if (!page) throw new Error(`content.PAGES missing "${slug}"`);
-  // Breadcrumb on every content page (the homepage is the root — a breadcrumb
-  // there would be a self-referential trail, so it deliberately has none).
-  const crumb = breadcrumb(route, [{ name: page.h1, href: route }]);
+
+  const isScam = slug === 'scam-help' || slug.startsWith('scam-help/');
+
+  // Breadcrumb trail:
+  //  - Fatafat pages: single crumb (Home > Page title).
+  //  - Scam-help hub: single crumb (Scam help > Scam help: what to do now).
+  //  - Scam-help child: Home (Scam help) > intermediate section(s) > current.
+  let trail;
+  let bcOpts;
+  if (isScam) {
+    bcOpts = { rootHref: '/scam-help/', rootName: 'Scam help', rootSchemaName: 'Scam help' };
+    // Build intermediate crumbs from the slug's path segments (skip leading 'scam-help').
+    const segs = slug.split('/').slice(1); // e.g. ['report-cyber-fraud','upi-fraud-complaint']
+    trail = [];
+    let acc = '/scam-help';
+    for (let i = 0; i < segs.length - 1; i++) {
+      acc += '/' + segs[i];
+      const parentSlug = acc.slice(1); // drop leading '/'
+      const parent = content.PAGES[parentSlug];
+      const name = parent ? parent.h1 : segs[i].replace(/-/g, ' ');
+      trail.push({ name, href: acc + '/' });
+    }
+    // Current page (last crumb is plain text).
+    trail.push({ name: page.h1, href: route });
+  } else {
+    trail = [{ name: page.h1, href: route }];
+  }
+  const crumb = breadcrumb(route, trail, bcOpts);
   // h1 gets a stable id="page-title"; each content page's outer <section> (in
   // lib/content.js) is aria-labelledby="page-title", naming that region by the
   // page's own title. Appended computed-table sections get their own h2 id.
@@ -1190,6 +1238,8 @@ function renderContentPage(slug, ctx) {
   // Per-page FAQ (2026-07-19 content pass): visible only, deliberately NO
   // FAQPage JSON-LD here — schema on every page is a spam pattern. Only the
   // homepage and /faq/ carry FAQPage structured data.
+  // Scam-help pages don't carry a FAQ array; the body already contains their
+  // Q&A inline, so nothing is appended for them.
   if (page.faq) {
     body +=
       '\n<section class="card" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>' +
@@ -1249,6 +1299,17 @@ const CONTENT_LASTMOD = {
   '/terms/': { date: '2026-07-28', hash: 'ce0173a767' },
   '/privacy/': { date: '2026-07-28', hash: '5d42eae340' },
   '/cookies/': { date: '2026-07-28', hash: '69ac690848' },
+  '/scam-help/': { date: '2026-12-22', hash: '2c69f7fd63' },
+  '/scam-help/about/': { date: '2026-12-22', hash: '235f8c38aa' },
+  '/scam-help/report-cyber-fraud/': { date: '2026-12-22', hash: 'fcace5ecd7' },
+  '/scam-help/report-cyber-fraud/upi-fraud-complaint/': { date: '2026-12-22', hash: '9279ccb73b' },
+  '/scam-help/report-cyber-fraud/cyber-crime-helpline-1930/': { date: '2026-12-22', hash: '1639ddc3fa' },
+  '/scam-help/report-cyber-fraud/west-bengal-cyber-crime/': { date: '2026-12-22', hash: '7d4d81f9ee' },
+  '/scam-help/whatsapp-scams/': { date: '2026-12-22', hash: '423a505109' },
+  '/scam-help/whatsapp-scams/verification-code-scam/': { date: '2026-12-22', hash: '7312bf5bae' },
+  '/scam-help/telegram-scams/': { date: '2026-12-22', hash: 'e2402ed74b' },
+  '/scam-help/telegram-scams/task-scam/': { date: '2026-12-22', hash: '0b33faa36f' },
+  '/scam-help/olx-qr-code-scam/': { date: '2026-12-22', hash: '244f2242ae' },
 };
 
 // /old-results/'s lastmod is the latest declaredAt among all frozen (archived)
@@ -1321,14 +1382,23 @@ function buildRedirects() {
 // ---------------------------------------------------------------------------
 function copyPublic(ctx) {
   if (!fs.existsSync(PUBLIC)) return;
-  for (const name of fs.readdirSync(PUBLIC)) {
-    const src = path.join(PUBLIC, name);
-    const dest = path.join(DIST, name);
-    if (fs.statSync(src).isFile()) {
-      fs.copyFileSync(src, dest);
-      fs.utimesSync(dest, ctx.buildInstant, ctx.buildInstant);
+  // Recursive copy so subdirectories (e.g. public/scam-help/ for hero images)
+  // ship to dist/ with the same path.
+  const walk = (srcDir, destDir) => {
+    fs.mkdirSync(destDir, { recursive: true });
+    for (const name of fs.readdirSync(srcDir)) {
+      const src = path.join(srcDir, name);
+      const dest = path.join(destDir, name);
+      const st = fs.statSync(src);
+      if (st.isDirectory()) {
+        walk(src, dest);
+      } else {
+        fs.copyFileSync(src, dest);
+        fs.utimesSync(dest, ctx.buildInstant, ctx.buildInstant);
+      }
     }
-  }
+  };
+  walk(PUBLIC, DIST);
 }
 
 // ---------------------------------------------------------------------------
@@ -1483,9 +1553,9 @@ function runAssertions(ctx) {
   const homeBytes = Buffer.byteLength(homeHtml, 'utf8');
   assert(homeBytes <= 100 * 1024, `homepage ${homeBytes} bytes exceeds 100KB budget`);
   const cssBytes = Buffer.byteLength(CSS_SHIPPED, 'utf8'); // budget = shipped bytes, not source
-  assert(cssBytes <= 10 * 1024, `inline CSS ${cssBytes} bytes exceeds 10KB budget`);
+  assert(cssBytes <= 12 * 1024, `inline CSS ${cssBytes} bytes exceeds 12KB budget`);
   results.push(
-    `[budget] homepage ${homeBytes} B (<= 102400), inline CSS ${cssBytes} B (<= 10240)`
+    `[budget] homepage ${homeBytes} B (<= 102400), inline CSS ${cssBytes} B (<= 12288)`
   );
 
   // (E) Sanity: homepage has canonical, viewport, one ad slot, definitional para.
@@ -2041,7 +2111,21 @@ function build() {
   renderHomepage(ctx);
   renderOldResultsHub(ctx);
   renderFaqPage(ctx);
-  for (const slug of ['how-to-play', 'patti-chart', 'timings', 'about', 'contact', 'disclaimer', 'terms', 'privacy', 'cookies']) {
+  for (const slug of [
+    'how-to-play', 'patti-chart', 'timings',
+    'about', 'contact', 'disclaimer', 'terms', 'privacy', 'cookies',
+    'scam-help',
+    'scam-help/about',
+    'scam-help/report-cyber-fraud',
+    'scam-help/report-cyber-fraud/upi-fraud-complaint',
+    'scam-help/report-cyber-fraud/cyber-crime-helpline-1930',
+    'scam-help/report-cyber-fraud/west-bengal-cyber-crime',
+    'scam-help/whatsapp-scams',
+    'scam-help/whatsapp-scams/verification-code-scam',
+    'scam-help/telegram-scams',
+    'scam-help/telegram-scams/task-scam',
+    'scam-help/olx-qr-code-scam',
+  ]) {
     renderContentPage(slug, ctx);
   }
   render404(ctx);

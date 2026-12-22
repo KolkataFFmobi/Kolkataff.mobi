@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="374">WhatsApp</text><text class="h" x="124" y="480">verification</text><text class="h" x="124" y="586">code scam</text><line x1="130" y1="638" x2="212" y2="638" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="690">Keep the code.</text>
+<g class="s">
+  <rect x="930" y="140" width="360" height="660" rx="52"/>
+  <rect x="946" y="156" width="328" height="628" rx="38" opacity=".45"/>
+  <path d="M1066 182h88"/>
+  <path d="M966 470h288a18 18 0 0 1 18 18v74a18 18 0 0 1-18 18H1020l-30 30 4-30h-28a18 18 0 0 1-18-18v-74a18 18 0 0 1 18-18z" opacity="0"/>
+  <path d="M968 476h284q14 0 14 14v68q0 14-14 14H1022l-32 28 6-28h-28q-14 0-14-14v-68q0-14 14-14z"/>
+  <path d="M982 244h170M982 270h120M1110 344h128M1062 370h176" opacity=".35"/>
+  <path d="M1000 720h220" opacity=".35"/>
+  <circle cx="978" cy="524" r="20"/><text x="978" y="532" class="d">4</text><circle cx="1030" cy="524" r="20"/><text x="1030" y="532" class="d">7</text><circle cx="1082" cy="524" r="20"/><text x="1082" y="532" class="d">2</text><circle cx="1186" cy="524" r="20"/><text x="1186" y="532" class="d">0</text><circle cx="1238" cy="524" r="20"/><text x="1238" y="532" class="d">6</text>
+</g>
+<g fill="none" stroke="#d8452b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1500 0C1496 130 1440 214 1360 226C1262 242 1176 252 1148 332"/>
+  <path d="M1148 332c-8 24-14 46-12 66c2 24 34 28 40 6c2-8 0-16-4-22m4 22l-13-5"/>
+  <circle cx="1155" cy="439" r="20"/>
+</g>
+<text class="d" x="1155" y="447" style="fill:#d8452b">9</text>
+
+
+</svg>

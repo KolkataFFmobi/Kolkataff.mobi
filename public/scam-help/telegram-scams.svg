@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="427">Telegram</text><text class="h" x="124" y="533">scams</text><line x1="130" y1="585" x2="212" y2="585" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="637">Who is that?</text>
+<g class="s"><circle cx="1110" cy="400" r="130"/><path d="M890 760c10-140 108-210 220-210s210 70 220 210"/><path class="f" d="M1050 390q18-12 36 0M1134 390q18-12 36 0M1080 462q30 16 60 0"/></g><g class="a" transform="rotate(9 1290 360)"><path d="M1190 290q100-34 200 0q10 120-100 176q-110-56-100-176z" fill="#f4f1ea"/><path d="M1220 340q26-18 52 0M1308 340q26-18 52 0M1250 402q40 22 80 0"/><path d="M1390 300c50 10 40 90 80 130"/></g>
+</svg>

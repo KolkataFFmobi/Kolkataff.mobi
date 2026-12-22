@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="427">West Bengal</text><text class="h" x="124" y="533">cyber crime</text><line x1="130" y1="585" x2="212" y2="585" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="637">Where to get help.</text>
+<g class="s"><path d="M780 620h760M780 640h760"/><path d="M930 640L960 270h40l30 370M1330 640l30-370h40l30 370"/><path d="M780 560L980 270L1100 500h160L1380 270L1540 500"/><path d="M850 620v-160M905 620v-238M1040 620v-236M1100 620V500M1180 620V500M1260 620V500M1320 620v-236M1455 620v-238M1510 620v-158"/><path class="f" d="M1000 300l100 200M1360 300l-100 200M820 700q40 14 80 0t80 0t80 0M1150 730q40 14 80 0t80 0t80 0"/></g><g class="a"><path d="M1180 420c-34-44-52-70-52-100a52 52 0 0 1 104 0c0 30-18 56-52 100z"/><circle cx="1180" cy="318" r="16"/></g>
+</svg>

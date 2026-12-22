@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="427">Cyber crime</text><text class="h" x="124" y="533">helpline 1930</text><line x1="130" y1="585" x2="212" y2="585" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="637">Call quickly.</text>
+<g class="s"><path d="M985 260c-40 20-62 60-52 110 34 180 190 340 372 376 50 10 92-12 110-52l-108-84-66 52c-84-36-148-100-186-186l54-64z"/></g><g class="a"><path d="M1190 330a110 110 0 0 1 108 108M1198 262a178 178 0 0 1 168 168M1206 194a246 246 0 0 1 228 228"/></g>
+</svg>

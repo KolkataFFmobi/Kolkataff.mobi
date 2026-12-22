@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="427">WhatsApp</text><text class="h" x="124" y="533">scams</text><line x1="130" y1="585" x2="212" y2="585" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="637">Pause first.</text>
+<g class="s"><rect x="930" y="140" width="360" height="660" rx="52"/><rect x="946" y="156" width="328" height="628" rx="38" opacity=".45"/><path d="M1066 182h88"/><path d="M982 240h202q14 0 14 14v64q0 14-14 14H1022l-32 28 6-28h-14H982q-14 0-14-14v-64q0-14 14-14z"/><path class="f" d="M992 272h180M992 300h120"/><rect x="1020" y="366" width="232" height="84" rx="14"/><path class="f" d="M1046 398h180M1046 424h130"/><path d="M982 484h222q14 0 14 14v64q0 14-14 14H1022l-32 28 6-28h-14H982q-14 0-14-14v-64q0-14 14-14z"/><path class="f" d="M992 516h196M992 544h140"/></g><g class="a"><circle cx="1290" cy="640" r="88" fill="#f4f1ea"/><path d="M1270 604v72M1310 604v72"/></g>
+</svg>

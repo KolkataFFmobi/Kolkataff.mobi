@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>.s{fill:none;stroke:#1d2128;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:none;stroke:#d8452b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{opacity:.35} text{font-family:'Avenir Next','Helvetica Neue',sans-serif;fill:#1d2128}
+.h{font-weight:200;font-size:96px;letter-spacing:-1px} .k{font-weight:400;font-size:30px;letter-spacing:.5px;fill:#8a8a86}
+.d{font-weight:200;text-anchor:middle;stroke:none}</style>
+<rect width="1600" height="900" fill="#f4f1ea"/>
+<text class="h" x="124" y="427">Scam help</text><text class="h" x="124" y="533">India</text><line x1="130" y1="585" x2="212" y2="585" stroke="#d8452b" stroke-width="2"/><text class="k" x="130" y="637">Start here.</text>
+<g class="s"><path d="M1000 760V300a140 140 0 0 1 280 0v460"/><path d="M1030 760V306a110 110 0 0 1 220 0v454" opacity=".45"/><path d="M860 760h560"/><path class="f" d="M820 850C900 800 980 800 1080 760M1140 870V760M1460 850C1380 800 1300 800 1200 760"/></g><path class="a" d="M1140 860V640"/><path class="a" d="M1120 664l20-24 20 24"/><circle class="a" cx="1215" cy="540" r="7"/>
+</svg>
