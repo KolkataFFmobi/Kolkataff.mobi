@@ -252,8 +252,12 @@ const ANALYTICS_SNIPPET =
   `  gtag('config', '${GA_MEASUREMENT_ID}');\n` +
   '</script>';
 
-function layout({ title, description, route, graph, body, robots }) {
+function layout({ title, description, route, graph, body, robots, ogImage, ogImageAlt, ogImageWidth, ogImageHeight }) {
   const canonical = SITE.baseUrl + route;
+  const img = ogImage ? (ogImage.startsWith('http') ? ogImage : SITE.baseUrl + ogImage) : (SITE.baseUrl + '/og-image.png');
+  const imgAlt = ogImageAlt || 'Kolkata FF — Kolkata Fatafat Result Today';
+  const imgW = ogImageWidth || '1200';
+  const imgH = ogImageHeight || '630';
   const head = [
     ANALYTICS_SNIPPET,
     '<meta charset="utf-8">',
@@ -273,15 +277,15 @@ function layout({ title, description, route, graph, body, robots }) {
     '<meta property="og:type" content="website">',
     '<meta property="og:locale" content="en_IN">',
     `<meta property="og:site_name" content="${escAttr(SITE.name)}">`,
-    `<meta property="og:image" content="${escAttr(SITE.baseUrl + '/og-image.png')}">`,
-    '<meta property="og:image:width" content="1200">',
-    '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="Kolkata FF — Kolkata Fatafat Result Today">',
+    `<meta property="og:image" content="${escAttr(img)}">`,
+    `<meta property="og:image:width" content="${imgW}">`,
+    `<meta property="og:image:height" content="${imgH}">`,
+    `<meta property="og:image:alt" content="${escAttr(imgAlt)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${escAttr(title)}">`,
     `<meta name="twitter:description" content="${escAttr(description)}">`,
-    `<meta name="twitter:image" content="${escAttr(SITE.baseUrl + '/og-image.png')}">`,
-    '<meta name="twitter:image:alt" content="Kolkata FF — Kolkata Fatafat Result Today">',
+    `<meta name="twitter:image" content="${escAttr(img)}">`,
+    `<meta name="twitter:image:alt" content="${escAttr(imgAlt)}">`,
     `<style>${CSS_SHIPPED}</style>`,
     `<script type="application/ld+json">${jsonld(graph)}</script>`,
   ].join('\n');
@@ -1247,8 +1251,86 @@ function renderContentPage(slug, ctx) {
       '</section>';
   }
 
-  const graph = pageGraph(route, page.title, page.description, [crumb.node], { breadcrumb: crumb.ref });
-  const html = layout({ title: page.title, description: page.description, route, graph, body });
+  // For scam-help pages: add Article node (YMYL — explicit author + dates).
+  // Hero image also becomes the og:image for proper social previews.
+  let extraNodes = [crumb.node];
+  let layoutOgImage, layoutOgImageAlt, layoutOgImageWidth, layoutOgImageHeight;
+  let webPageProps = { breadcrumb: crumb.ref };
+  if (isScam) {
+    // Hero image filename from CONTENT_LASTMOD route (slug has no leading /).
+    // Convention set in lib/content.js: public/scam-help/<basename>.{svg,png}.
+    const heroMap = {
+      'scam-help': 'scam-help-india',
+      'scam-help/about': 'about-scam-help-guides',
+      'scam-help/report-cyber-fraud': 'how-to-report-cyber-fraud',
+      'scam-help/report-cyber-fraud/upi-fraud-complaint': 'upi-fraud-complaint',
+      'scam-help/report-cyber-fraud/cyber-crime-helpline-1930': 'cyber-crime-helpline-number-1930',
+      'scam-help/report-cyber-fraud/west-bengal-cyber-crime': 'west-bengal-cyber-crime',
+      'scam-help/whatsapp-scams': 'whatsapp-scams',
+      'scam-help/whatsapp-scams/verification-code-scam': 'whatsapp-verification-code-scam',
+      'scam-help/telegram-scams': 'telegram-scams',
+      'scam-help/telegram-scams/task-scam': 'telegram-task-scam',
+      'scam-help/olx-qr-code-scam': 'olx-qr-code-scam',
+    };
+    const heroBase = heroMap[slug];
+    if (heroBase) {
+      const heroPng = `/scam-help/${heroBase}.png`;
+      layoutOgImage = heroPng;
+      layoutOgImageAlt = page.title;
+      layoutOgImageWidth = '1600';
+      layoutOgImageHeight = '900';
+      const lastmod = CONTENT_LASTMOD[route];
+      const pubDate = lastmod ? lastmod.date : '2026-12-22';
+      const articleId = SITE.baseUrl + route + '#article';
+      const authorId = SITE.baseUrl + '/scam-help/about/#editorial-team';
+      const articleNode = {
+        '@type': 'Article',
+        '@id': articleId,
+        isPartOf: { '@id': SITE.baseUrl + route + '#webpage' },
+        mainEntityOfPage: { '@id': SITE.baseUrl + route + '#webpage' },
+        headline: page.title,
+        description: page.description,
+        inLanguage: 'en',
+        datePublished: pubDate,
+        dateModified: pubDate,
+        image: {
+          '@type': 'ImageObject',
+          url: SITE.baseUrl + heroPng,
+          width: 1600,
+          height: 900,
+        },
+        author: {
+          '@type': 'Organization',
+          '@id': authorId,
+          name: 'kolkataff.mobi editorial team',
+          url: SITE.baseUrl + '/scam-help/about/',
+        },
+        publisher: { '@id': SITE.baseUrl + '/#org' },
+      };
+      extraNodes.push(articleNode);
+      webPageProps.primaryImageOfPage = {
+        '@type': 'ImageObject',
+        url: SITE.baseUrl + heroPng,
+        width: 1600,
+        height: 900,
+      };
+      webPageProps.datePublished = pubDate;
+      webPageProps.dateModified = pubDate;
+    }
+  }
+
+  const graph = pageGraph(route, page.title, page.description, extraNodes, webPageProps);
+  const html = layout({
+    title: page.title,
+    description: page.description,
+    route,
+    graph,
+    body,
+    ogImage: layoutOgImage,
+    ogImageAlt: layoutOgImageAlt,
+    ogImageWidth: layoutOgImageWidth,
+    ogImageHeight: layoutOgImageHeight,
+  });
   writeFile(route, html, { mtime: ctx.buildInstant });
 }
 
@@ -1304,7 +1386,7 @@ const CONTENT_LASTMOD = {
   '/scam-help/report-cyber-fraud/': { date: '2026-12-22', hash: 'fcace5ecd7' },
   '/scam-help/report-cyber-fraud/upi-fraud-complaint/': { date: '2026-12-22', hash: '9279ccb73b' },
   '/scam-help/report-cyber-fraud/cyber-crime-helpline-1930/': { date: '2026-12-22', hash: '1639ddc3fa' },
-  '/scam-help/report-cyber-fraud/west-bengal-cyber-crime/': { date: '2026-12-22', hash: '7d4d81f9ee' },
+  '/scam-help/report-cyber-fraud/west-bengal-cyber-crime/': { date: '2026-12-22', hash: 'f890801e53' },
   '/scam-help/whatsapp-scams/': { date: '2026-12-22', hash: '423a505109' },
   '/scam-help/whatsapp-scams/verification-code-scam/': { date: '2026-12-22', hash: '7312bf5bae' },
   '/scam-help/telegram-scams/': { date: '2026-12-22', hash: 'e2402ed74b' },
