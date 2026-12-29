@@ -20045,15 +20045,87 @@
     },
     {
       "date": "2026-12-29",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
         {
+          "n": 1,
+          "patti": "158",
+          "single": "4",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 2,
+          "patti": "278",
+          "single": "7",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 3,
+          "patti": "127",
+          "single": "0",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 4,
+          "patti": "570",
+          "single": "2",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 5,
+          "patti": "479",
+          "single": "0",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
           "n": 6,
-          "patti": "267",
-          "single": "5",
+          "patti": "227",
+          "single": "1",
           "declaredAt": "2026-12-29T17:37:10+05:30",
           "sources": [
-            "kolkataresultff.com"
+            "kolkataff.tv",
+            "kolkataff.in"
+          ],
+          "correctedAt": "2026-12-30T01:24:59+05:30"
+        },
+        {
+          "n": 7,
+          "patti": "999",
+          "single": "7",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 8,
+          "patti": "690",
+          "single": "5",
+          "declaredAt": "2026-12-30T01:24:59+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
           ]
         }
       ]
