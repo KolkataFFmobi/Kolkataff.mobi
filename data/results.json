@@ -20218,7 +20218,7 @@
     },
     {
       "date": "2026-12-31",
-      "frozen": false,
+      "frozen": true,
       "bazis": [
         {
           "n": 1,
@@ -20262,6 +20262,36 @@
           "single": "2",
           "declaredAt": "2026-12-31T17:29:41+05:30",
           "sources": [
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 6,
+          "patti": "120",
+          "single": "3",
+          "declaredAt": "2027-01-01T01:15:31+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 7,
+          "patti": "269",
+          "single": "7",
+          "declaredAt": "2027-01-01T01:15:31+05:30",
+          "sources": [
+            "kolkataff.tv",
+            "kolkataff.in"
+          ]
+        },
+        {
+          "n": 8,
+          "patti": "490",
+          "single": "3",
+          "declaredAt": "2027-01-01T01:15:31+05:30",
+          "sources": [
+            "kolkataff.tv",
             "kolkataff.in"
           ]
         }
