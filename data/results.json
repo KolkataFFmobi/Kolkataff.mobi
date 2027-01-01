@@ -20296,6 +20296,21 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "frozen": false,
+      "bazis": [
+        {
+          "n": 6,
+          "patti": "120",
+          "single": "3",
+          "declaredAt": "2027-01-01T17:49:58+05:30",
+          "sources": [
+            "kolkataresultff.com"
+          ]
+        }
+      ]
     }
   ]
 }
